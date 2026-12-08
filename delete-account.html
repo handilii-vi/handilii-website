@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete Your Account — Handilii</title>
+<meta name="description" content="Request deletion of your Handilii User or Partner account and associated data.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/legal.css">
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+ <div class="wrap">
+  <a class="brand" href="index.html" aria-label="Handilii home"><img class="logo" src="assets/logo-44.png" srcset="assets/logo-44.png 1x, assets/logo-88.png 2x, assets/logo-132.png 3x" width="52" height="44" alt="Handilii"></a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <ul class="links" id="menu">
+   <li><a href="index.html#services">Users</a></li>
+   <li><a href="index.html#partner">Partners</a></li>
+   <li><a href="index.html#contact">Contact</a></li>
+   <li><a class="btn btn-outline" href="index.html#download">Download App</a></li>
+  </ul>
+ </div>
+</nav>
+<header class="lhero">
+ <div class="wrap">
+  <span class="tag">Account</span>
+  <h1><span class="gt">Delete Your Handilii Account</span></h1>
+  <p>Delete your Handilii customer or partner account and its data — from the app or with the form below. App developer: <span class="fill">[Company legal name]</span>.</p>
+  <div class="meta"><span>Works for both the Handilii app and the Handilii Partner app</span></div>
+  
+ </div>
+</header>
+<main>
+<div class="wrap del">
+ <div class="card">
+  <h2>Delete from the app</h2>
+  <p class="sub">The fastest way, if you still have the app installed.</p>
+  <ol class="howto">
+   <li><div><b>Open the Handilii app</b><span data-for="user">Customer app — sign in with your registered mobile number.</span><span data-for="partner" hidden>Handilii Partner app — sign in with your registered mobile number.</span></div></li>
+   <li><div><b>Go to <span class="fill">[Profile → Settings]</span></b><span>Tap your profile icon, then Settings.</span></div></li>
+   <li><div><b>Tap <span class="fill">[Delete Account]</span></b><span>Read what will be deleted, then confirm with the OTP sent to your mobile.</span></div></li>
+  </ol>
+  <p class="sub" style="margin:1.5rem 0 0">Don't have the app any more? Use the form — no need to reinstall.</p>
+ </div>
+ <div class="card form">
+  <h2>Request deletion online</h2>
+  <p class="sub">We will verify the request with your registered mobile number before deleting anything.</p>
+  <form id="delForm" novalidate>
+   <div class="fields">
+    <div class="f full"><label id="typeLbl">Account type</label>
+     <div class="seg" role="radiogroup" aria-labelledby="typeLbl">
+      <label><input type="radio" name="type" value="user" checked><span>User (Customer)</span></label>
+      <label><input type="radio" name="type" value="partner"><span>Partner (Vendor)</span></label>
+     </div>
+    </div>
+    <div class="f"><label for="d-name">Full name</label><input id="d-name" autocomplete="name" placeholder="Name on your account" required><span class="err"></span></div>
+    <div class="f"><label for="d-phone">Registered mobile</label><input id="d-phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10-digit mobile" required><span class="err"></span></div>
+    <div class="f full"><label for="d-email">Email (optional)</label><input id="d-email" type="email" autocomplete="email" placeholder="For the confirmation email"><span class="err"></span></div>
+    <div class="f full"><label for="d-reason">Reason (optional)</label><select id="d-reason"><option value="">Prefer not to say</option><option>I don't use the app any more</option><option>Privacy concerns</option><option>Bad experience</option><option>I have another account</option><option>Other</option></select></div>
+   </div>
+   <label class="chk"><input type="checkbox" id="d-confirm"><span>I understand that deleting my account is permanent and my data will be removed as described below.</span></label>
+   <p class="err" id="confirmErr" style="color:#f87171;font-size:.8rem;margin-top:.4rem"></p>
+   <div class="warn" data-for="partner" hidden>Partners: any pending payouts will be settled to your bank account first. The registration fee is handled as per the <a href="terms-partner.html#fee" style="color:inherit">Partner Terms</a>.</div>
+   <button class="btn btn-primary" type="submit">Request Account Deletion</button>
+  </form>
+  <div class="ok" id="delOk" hidden role="status" aria-live="polite">
+   <span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+   <h3 class="gt">Request created</h3>
+   <span class="ref" id="delRef"></span>
+   <p id="delMsg"></p>
+   <a class="btn btn-outline" id="delMail" href="#" style="margin-top:1.4rem">Open email again</a>
+   <p class="note">Support: <span id="delMailTxt"></span></p>
+  </div>
+ </div>
+</div>
+<section class="data">
+ <div class="wrap">
+  <div class="head" style="margin-bottom:2rem"><h2>What happens to your <span class="gt">data</span></h2><p>We complete verified requests within <span class="fill">[30]</span> days and confirm by SMS or email.</p></div>
+  <div class="grid2">
+   <div class="card"><h3 class="gt">Deleted</h3>
+    <ul data-for="user"><li>Name, mobile number, email and profile photo</li><li>Saved addresses and location history</li><li>Photos you uploaded for bookings</li><li>Notification and marketing preferences</li><li>Support chat history</li></ul>
+    <ul data-for="partner" hidden><li>Name, mobile number, email and profile photo</li><li>Uploaded ID documents and certificates</li><li>Bank and UPI details (after final payout)</li><li>Location history and availability</li><li>Your public profile, so customers can no longer see or book you</li></ul>
+   </div>
+   <div class="card keep"><h3>Kept for a limited time</h3>
+    <ul data-for="user"><li>Invoices and payment records — for as long as tax and accounting laws require</li><li>Records of disputes, fraud or safety incidents — only as long as needed to resolve them or meet legal duties</li><li>Reviews you wrote may stay visible without your name</li></ul>
+    <ul data-for="partner" hidden><li>Invoices, payout and tax records — for as long as tax and accounting laws require</li><li>Verification results and serious misconduct records — for a limited period to protect customers and prevent fraud</li><li>Ratings on past jobs, without your name</li></ul>
+   </div>
+  </div>
+  <p style="text-align:center;color:var(--white-d);font-size:.9rem;margin-top:2rem">Want to remove only some data instead of your whole account? Email <span class="fill">[support email]</span>. Read more in the <a href="privacy-user.html" style="color:var(--gold-lt)">User</a> and <a href="privacy-partner.html" style="color:var(--gold-lt)">Partner</a> privacy policies.</p>
+ </div>
+</section>
+</main>
+<footer class="foot">
+ <div class="wrap">
+  <div class="frow">
+   <a class="flogo" href="index.html#top" aria-label="Handilii home"><img class="logo" src="assets/logo-38.png" srcset="assets/logo-38.png 1x, assets/logo-76.png 2x, assets/logo-114.png 3x" width="45" height="38" alt=""><span class="gt">Handilii</span></a>
+   <ul class="flinks">
+    <li><a href="index.html#services">Services</a></li><li><a href="index.html#pricing">Pricing</a></li><li><a href="index.html#partner">Become a Partner</a></li><li><a href="index.html#download">Download</a></li><li><a href="index.html#contact">Contact</a></li>
+   </ul>
+   <div class="social">
+    <a href="index.html#top" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+    <a href="index.html#top" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg></a>
+    <a href="index.html#top" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>
+    <a href="index.html#top" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2c-.2-1.6-1-2.7-2.6-2.9C16.9 5 12 5 12 5s-4.9 0-7.4.3C3 5.5 2.2 6.6 2 8.2 1.8 9.4 1.8 12 1.8 12s0 2.6.2 3.8c.2 1.6 1 2.7 2.6 2.9 2.5.3 7.4.3 7.4.3s4.9 0 7.4-.3c1.6-.2 2.4-1.3 2.6-2.9.2-1.2.2-3.8.2-3.8s0-2.6-.2-3.8zM10 15V9l5.2 3L10 15z"/></svg></a>
+   </div>
+  </div>
+  <ul class="flegal">
+    <li><a href="terms-user.html">Terms (Users)</a></li><li><a href="terms-partner.html">Terms (Partners)</a></li><li><a href="privacy-user.html">Privacy (Users)</a></li><li><a href="privacy-partner.html">Privacy (Partners)</a></li><li><a href="delete-account.html">Delete Account</a></li>
+   </ul>
+  <p class="copy">© <span id="yr"></span> Handilii. All rights reserved.</p>
+ </div>
+</footer>
+<script src="js/legal.js"></script>
+</body>
+</html>

@@ -157,3 +157,8 @@ p{margin:0}a{color:inherit;text-decoration:none}img{display:block;max-width:100%
 .social svg{width:18px;height:18px}
 .copy{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--border);text-align:center;font-size:.8rem;color:var(--white-d)}
 @media(max-width:960px){.frow{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:1.5rem}.flinks{flex-direction:column;align-items:center;gap:0}}
+
+/* Footer legal links */
+.flegal{display:flex;justify-content:center;flex-wrap:wrap;gap:.25rem 1.5rem;list-style:none;margin:2rem 0 0;padding:0}
+.flegal a{display:inline-block;padding:.5rem 0;font-size:.82rem;color:var(--white-d);transition:color .3s ease}
+.flegal a:hover{color:var(--gold)}
